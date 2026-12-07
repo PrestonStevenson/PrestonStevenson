@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cache Manager: Case Study</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main class="wrap">
+    <p><a href="../index.html">← Back to portfolio</a></p>
+    <h1>Variable Size Cache Manager</h1>
+    <p class="meta">C11 • Placement & Replacement Policies • Custom Free-List Allocator</p>
+
+    <p>
+        This is a coursework project which I downloaded helper files and only empty functions needed implementation in specified files.
+        I've implemented were to-do functions like first_fit, best_fit etc.
+        A key-value cache that stores variable-size values inside one fixed block of bytes, driven by trace files of
+        PUT and GET requests. Because values differ in size, the cache must manage memory itself: place each value, free it,
+        merge neighboring free space, and evict old entries when nothing fits. Every block, free or allocated, starts with a header
+        holding its payload size, a free flag, and a pointer to the next block. Headers and payloads must tile the pool exactly, so a block's size
+        is always its payload capacity. Some placement policies like first fit would take the first free block that is large enough and best fit scans the whole list 
+        and takes the smallest sufficient block. The provided test (make check) runs a pool-level test and ten traces to see they pass. To check that the tests cover 
+        my code, I adjusted to see pool test fail. For example, dropping the header byes in merge or moving the oversize check after the old entry's removal, would display their fails when running make check.
+        One addition that could improve this project, is including the measure fragmentation across policies on larger traces, since the provided traces are small to show a consistent winner.
+    </p>
+
+    <p><a href="https://github.com/PrestonStevenson/Variable-Size-Cache-Manager">View source on GitHub →</a></p>
+  </main>
+</body>
+</html>

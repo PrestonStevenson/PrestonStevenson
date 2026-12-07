@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FTP: Case Study</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main class="wrap">
+    <p><a href="../index.html">← Back to portfolio</a></p>
+    <h1>File Transfer Protocol Project</h1>
+    <p class="meta">Python3 • Transmission Control Protocol • File Transfer Protocol • Socket Programming</p>
+
+    <p>
+        This is project assignment gave the guidelines on what needs to implemented for the server and client files.
+        This is a command-line server and client which the client connects over a TCP connection. The client can list files the server holds, download a file or quit.
+        The server starts one thread per client, and each client gets its own socket, so a slow download would never blocks another client and no locks
+        are needed because the handlers share no state. The TCP is a byte stream with no message boundaries so the client cannot tell where a file ends on its own.
+        For GET, the server would reply OK then sends the amount of raw bytes which the client reads and takes account for when receiving the data. The transfer would complete until the mark of end of file.
+        Some test cases, from the client are: LIST which shows every file on the server directory, GET which the server verifies the file name and sends the bytes to client, GET on missing file which the server
+        replies with an error message and GET ../ftpserver.py which server rejects path traversal attempt as an invalid filename. Some problems that took time were creating the directory paths and saving the files
+        client side. Figuring out the pathing while checking the file transport succeeded. Also check that all user input has been account for like, setting up the server/client checking all commands are valid if not respond with error message.
+        Next steps that would improve in this project would be authentication and encryption since all the messages are sent in plain text.
+    </p>
+
+    <p><a href="https://github.com/PrestonStevenson/File-Transfer-Protocol-Project">View source on GitHub →</a></p>
+  </main>
+</body>
+</html>
